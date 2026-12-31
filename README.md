@@ -24,6 +24,12 @@ var t1 = setTimeout(() => { console.log("Hi"); });
 unload(t1); // t1 never fires
 ```
 
+Or as an ES module:
+
+```js
+import { unload } from "unload-object";
+```
+
 ## License
 
 This software is released under the MIT license.

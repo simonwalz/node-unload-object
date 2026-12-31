@@ -9,6 +9,11 @@ test('provide function', function (t) {
 	t.ok(typeof unload === "function")
 });
 
+test('provide named export for import', async function (t) {
+	const module = await import("../index.js");
+	t.equal(module.unload, unload);
+});
+
 test('unload callback', function (t) {
 	t.plan(1);
 	var o = () => {
