@@ -142,6 +142,15 @@ test('unload result of a promise', function (t) {
 	unload(p);
 });
 
+test('unload keeps going after a null-prototype object', function (t) {
+	t.plan(2);
+	var items = [Object.create(null), { close: () => t.pass("closed") }];
+
+	unload(items);
+
+	t.deepEqual(items, [null, null]);
+});
+
 test('no error on undefined, null, true, false', function (t) {
 	t.plan(1);
 

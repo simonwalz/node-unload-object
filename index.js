@@ -52,9 +52,9 @@ exports.unload = function(object) {
 			object._unload();
 		}
 		// JS Timer
-		else if (object.constructor.name === "Immediate") {
+		else if (object.constructor && object.constructor.name === "Immediate") {
 			clearImmediate(object);
-		} else if (object.constructor.name === "Timeout") {
+		} else if (object.constructor && object.constructor.name === "Timeout") {
 			// is closed by close function.
 			clearTimeout(object);
 		}
